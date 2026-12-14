@@ -1,5 +1,20 @@
+# 🔎 My Google
+
 **사용자 맞춤형 Google 스타일 대시보드**
 > 검색, 시간, 날씨, 할 일, 뉴스, 테마 설정을 한 화면에서 사용할 수 있는 개인화 웹 대시보드입니다.
+
+| 항목 | 내용 |
+|---|---|
+| 기간 | 2026.05 ~ 2026.06 |
+| 인원 | 개인 프로젝트 |
+| 역할 | 프론트엔드 개발 (기획, UI 설계, 구현) |
+| 사용 기술 | React, JavaScript, Vite, Open-Meteo API, localStorage, Express(뉴스 프록시 서버) |
+| 포트폴리오 | [상세 페이지](https://lcr-s-portfolio.vercel.app/projects/google-dashboard) |
+
+### 🎬 시연 영상
+
+- [시연 영상 1](https://youtu.be/twroPzUPP3o)
+- [시연 영상 2](https://youtu.be/T_Kn-veXzvI)
 
 <br />
 
@@ -164,27 +179,24 @@
 
 ## 📁 프로젝트 구조
 
+프로젝트 코드는 `googleapp/` 폴더에 있습니다.
+
 ```txt
-my-google-dashboard
+googleapp
 ├─ src
-│  ├─ App.jsx
+│  ├─ App.jsx          대시보드 화면 (검색, 카드, 테마)
 │  ├─ main.jsx
 │  └─ services
-│     ├─ news.js
-│     └─ weather.js
+│     ├─ news.js       뉴스 데이터 (현재 더미)
+│     └─ weather.js    Open-Meteo 날씨 요청
 │
 ├─ server
-│  └─ index.js
+│  └─ index.js         네이버 뉴스 API 프록시 (Express)
 │
-├─ screenshots
-│  ├─ light-mode.png
-│  ├─ dark-mode.png
-│  └─ custom-theme.png
-│
+├─ public
 ├─ .env.example
-├─ .gitignore
 ├─ package.json
-└─ README.md
+└─ vite.config.js
 ```
 
 <br />
@@ -228,6 +240,7 @@ my-google-dashboard
 ### 1. 프로젝트 설치
 
 ```bash
+cd googleapp
 npm install
 ```
 
@@ -255,7 +268,7 @@ http://localhost:5173
 
 현재는 더미 뉴스 데이터를 사용하고 있습니다.
 
-추후 실제 네이버 뉴스 API를 연결할 경우 프로젝트 루트에 `.env` 파일을 생성하고 아래 내용을 입력합니다.
+추후 실제 네이버 뉴스 API를 연결할 경우 `googleapp/.env.example`을 참고해 `googleapp/.env` 파일을 만들고 아래 내용을 입력합니다.
 
 ```env
 NAVER_CLIENT_ID=your_naver_client_id
